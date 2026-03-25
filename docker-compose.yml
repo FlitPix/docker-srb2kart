@@ -1,0 +1,14 @@
+services:
+  srb2kart:
+    image: srb2kart-server:latest
+    container_name: srb2kart-server
+    restart: unless-stopped
+    build:
+      context: . # make sure to change this to the repo directory if your docker-compose is elsewhere
+      args:
+        - KART_TAG="v1.6"
+        - KART_MAP="MAP01"
+        - KART_ADMIN_PASS=""
+    ports:
+      - 5029:5029/udp # game
+      #- 5080:5080/tcp # http
